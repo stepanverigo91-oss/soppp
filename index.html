@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GTA 6 Shop</title>
+    <style>
+        /* ===== ГЛОБАЛЬНЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #0a0a0f;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 16px 16px 40px;
+        }
+
+        /* ===== ШАПКА С АНИМАЦИЕЙ ===== */
+        .header {
+            text-align: center;
+            padding: 35px 20px 30px;
+            background: linear-gradient(145deg, #0f0f1a, #1a0a2e);
+            border-radius: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 107, 53, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: radial-gradient(circle at center, rgba(255, 107, 53, 0.06), transparent 70%);
+            animation: rotateGlow 25s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .header h1 {
+            font-size: 34px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            color: #8888bb;
+            font-size: 14px;
+            margin-top: 4px;
+            position: relative;
+        }
+
+        .header .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            position: relative;
+        }
+
+        .header .badge-item {
+            background: rgba(255, 107, 53, 0.12);
+            color: #ff6b35;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            border: 1px solid rgba(255, 107, 53, 0.12);
+            font-weight: 500;
+        }
+
+        /* ===== КАТАЛОГ ===== */
+        .catalog {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 420px) {
+            .catalog {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, #131325, #0b0b18);
+            border-radius: 18px;
+            padding: 22px 16px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-align: center;
+            position: relative;
+            cursor: default;
+        }
+
+        .product-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.03), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .product-card:hover {
+            border-color: rgba(255, 107, 53, 0.25);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.08);
+        }
+
+        .product-card:hover::after {
+            opacity: 1;
+        }
+
+        .product-card .icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 6px;
+            position: relative;
+        }
+
+        .product-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 2px;
+            position: relative;
+        }
+
+        .product-card .platform-badge {
+            font-size: 10px;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.08);
+            padding: 2px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+            border: 1px solid rgba(255, 215, 0, 0.06);
+            position: relative;
+        }
+
+        .product-card .price-row {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 10px;
+            margin: 4px 0 2px;
+            position: relative;
+        }
+
+        .product-card .price-usd {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+
+        .product-card .price-usd span {
+            font-size: 12px;
+            font-weight: 400;
+            color: #666;
+        }
+
+        .product-card .price-stars {
+            font-size: 13px;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.06);
+            padding: 2px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.06);
+        }
+
+        .product-card .stock {
+            font-size: 11px;
+            color: #44ff88;
+            margin: 4px 0 10px;
+            position: relative;
+        }
+
+        .product-card .stock .dot {
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            background: #44ff88;
+            border-radius: 50%;
+            margin-right: 4px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.7); }
+        }
+
+        .product-card .btn {
+            display: block;
+            width: 100%;
+            padding: 10px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            margin-top: 4px;
+        }
+
+        .product-card .btn-primary {
+            background: linear-gradient(135deg, #ff6b35, #e63946);
+            color: #fff;
+        }
+
+        .product-card .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.25);
+        }
+
+        .product-card .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: #aaa;
+            margin-top: 6px;
+        }
+
+        .product-card .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ===== КОНТАКТЫ ===== */
+        .contacts {
+            margin-top: 24px;
+            background: linear-gradient(145deg, #131325, #0b0b18);
+            border-radius: 18px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .contacts h2 {
+            font-size: 15px;
+            margin-bottom: 14px;
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .contacts .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .contacts .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contacts .contact-item:hover {
+            color: #ff6b35;
+            padding-left: 4px;
+        }
+
+        .contacts .contact-item .emoji {
+            font-size: 18px;
+            width: 28px;
+            text-align: center;
+        }
+
+        .contacts .contact-item .label {
+            font-size: 13px;
+            flex: 1;
+        }
+
+        .contacts .contact-item .value {
+            font-size: 12px;
+            color: #555;
+        }
+
+        /* ===== МОДАЛЬНОЕ ОКНО ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: linear-gradient(145deg, #1a1a2e, #0e0e1e);
+            border-radius: 24px;
+            padding: 28px 24px;
+            max-width: 440px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal::-webkit-scrollbar {
+            width: 3px;
+        }
+        .modal::-webkit-scrollbar-thumb {
+            background: #ff6b35;
+            border-radius: 10px;
+        }
+
+        .modal h2 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal p {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 4px;
+        }
+
+        .modal .divider {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.06), transparent);
+            margin: 14px 0;
+        }
+
+        .modal .close-btn {
+            margin-top: 18px;
+            padding: 12px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal .close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== УВЕДОМЛЕНИЕ ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1a1a2e;
+            padding: 14px 24px;
+            border-radius: 16px;
+            font-size: 14px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+            z-index: 2000;
+            max-width: 90%;
+            text-align: center;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ===== ПОДВАЛ ===== */
+        .footer {
+            text-align: center;
+            padding: 28px 0 8px;
+            color: #2a2a44;
+            font-size: 11px;
+        }
+
+        .footer a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+
+        /* ===== СТАТУС TELEGRAM ===== */
+        .tg-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: rgba(255, 107, 53, 0.04);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 107, 53, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tg-status span {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .tg-status .tg-badge {
+            background: #ff6b35;
+            color: #fff;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== ШАПКА ===== -->
+<div class="header">
+    <h1>🎮 GTA 6 Shop</h1>
+    <div class="subtitle">⭐ Официальный дилер — 100% гарантия</div>
+    <div class="badge-container">
+        <span class="badge-item">💰 Оплата Stars</span>
+        <span class="badge-item">🌍 Worldwide</span>
+        <span class="badge-item">⚡ Мгновенная выдача</span>
+    </div>
+</div>
+
+<!-- ===== КАТАЛОГ ===== -->
+<div class="catalog" id="catalog"></div>
+
+<!-- ===== КОНТАКТЫ ===== -->
+<div class="contacts">
+    <h2>📞 Связь с нами</h2>
+    <a class="contact-item" href="https://t.me/stepanverigo91" target="_blank">
+        <span class="emoji">💬</span>
+        <span class="label">Поддержка</span>
+        <span class="value">@stepanverigo91</span>
+    </a>
+    <a class="contact-item" href="https://t.me/stepanverigo91" target="_blank">
+        <span class="emoji">📢</span>
+        <span class="label">Новости</span>
+        <span class="value">@stepanverigo91</span>
+    </a>
+    <a class="contact-item" href="mailto:gta6shop@example.com">
+        <span class="emoji">✉️</span>
+        <span class="label">Email</span>
+        <span class="value">gta6shop@example.com</span>
+    </a>
+</div>
+
+<!-- ===== СТАТУС ===== -->
+<div class="tg-status">
+    <span>⚡ Работает в Telegram</span>
+    <span class="tg-badge" id="tgBadge">Mini App</span>
+</div>
+
+<!-- ===== ПОДВАЛ ===== -->
+<div class="footer">
+    <p>© 2026 GTA 6 Shop. Сделано с ❤️</p>
+</div>
+
+<!-- ===== МОДАЛЬНОЕ ОКНО ===== -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <h2 id="modalTitle">Название</h2>
+        <div id="modalBody"></div>
+        <button class="close-btn" onclick="closeModal()">✖ Закрыть</button>
+    </div>
+</div>
+
+<!-- ===== УВЕДОМЛЕНИЕ ===== -->
+<div class="toast" id="toast">✅ Готово</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ============================================================
+// 1. ТОВАРЫ
+// ============================================================
+const products = [{
+    id: 'ps5',
+    icon: '🎮',
+    title: 'PlayStation 5',
+    badge: 'EU / Worldwide',
+    priceUsd: 74.99,
+    priceStars: 7499,
+    stock: 147,
+    description: `
+        <p>🎮 <b>GTA 6 — Стандартное издание</b></p>
+        <p>Платформа: <b>PlayStation 5</b></p>
+        <p>Регион: <b>EU (Worldwide)</b></p>
+        <p>⚡ Доступно: <b>147 шт.</b></p>
+        <hr class="divider">
+        <p>📄 <b>Что в комплекте:</b></p>
+        <p>• Цифровой ключ активации</p>
+        <p>• Предзагрузка за 48 часов</p>
+        <p>• Бонус: 500 000 виртуальных $</p>
+        <hr class="divider">
+        <p>💳 <b>Оплата:</b> Telegram Stars</p>
+        <p>⭐ Цена: <b>7,499 Stars</b></p>
+        <p style="color:#666;font-size:12px;">≈ $74.99 USD</p>
+    `
+}, {
+    id: 'xbox',
+    icon: '🎮',
+    title: 'Xbox Series X|S',
+    badge: 'EU / Worldwide',
+    priceUsd: 74.99,
+    priceStars: 7499,
+    stock: 89,
+    description: `
+        <p>🎮 <b>GTA 6 — Стандартное издание</b></p>
+        <p>Платформа: <b>Xbox Series X|S</b></p>
+        <p>Регион: <b>EU (Worldwide)</b></p>
+        <p>⚡ Доступно: <b>89 шт.</b></p>
+        <hr class="divider">
+        <p>📄 <b>Что в комплекте:</b></p>
+        <p>• Цифровой ключ активации</p>
+        <p>• Предзагрузка за 48 часов</p>
+        <p>• Бонус: 500 000 виртуальных $</p>
+        <hr class="divider">
+        <p>💳 <b>Оплата:</b> Telegram Stars</p>
+        <p>⭐ Цена: <b>7,499 Stars</b></p>
+        <p style="color:#666;font-size:12px;">≈ $74.99 USD</p>
+    `
+}, {
+    id: 'pc',
+    icon: '💻',
+    title: 'PC (Rockstar)',
+    badge: 'EU / Worldwide',
+    priceUsd: 69.99,
+    priceStars: 6999,
+    stock: 234,
+    description: `
+        <p>🎮 <b>GTA 6 — Стандартное издание</b></p>
+        <p>Платформа: <b>PC (Rockstar Launcher)</b></p>
+        <p>Регион: <b>EU (Worldwide)</b></p>
+        <p>⚡ Доступно: <b>234 шт.</b></p>
+        <hr class="divider">
+        <p>📄 <b>Что в комплекте:</b></p>
+        <p>• Цифровой ключ активации</p>
+        <p>• Предзагрузка за 48 часов</p>
+        <p>• Бонус: 500 000 виртуальных $</p>
+        <hr class="divider">
+        <p>⚙️ <b>Системные требования:</b></p>
+        <p>• ОС: Windows 10/11 (64-bit)</p>
+        <p>• CPU: Intel i7-8700K</p>
+        <p>• RAM: 16 GB</p>
+        <p>• GPU: NVIDIA RTX 2070</p>
+        <p>• SSD: 150 GB</p>
+        <hr class="divider">
+        <p>💳 <b>Оплата:</b> Telegram Stars</p>
+        <p>⭐ Цена: <b>6,999 Stars</b></p>
+        <p style="color:#666;font-size:12px;">≈ $69.99 USD</p>
+    `
+}];
+
+// ============================================================
+// 2. ОТРИСОВКА
+// ============================================================
+function renderCatalog() {
+    const container = document.getElementById('catalog');
+    container.innerHTML = '';
+
+    products.forEach((p) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+            <span class="icon">${p.icon}</span>
+            <h3>${p.title}</h3>
+            <div class="platform-badge">${p.badge}</div>
+            <div class="price-row">
+                <span class="price-usd">$${p.priceUsd} <span>USD</span></span>
+                <span class="price-stars">⭐ ${p.priceStars}</span>
+            </div>
+            <div class="stock"><span class="dot"></span> ${p.stock} в наличии</div>
+            <button class="btn btn-primary" onclick="buy('${p.id}')">⭐ Купить за Stars</button>
+            <button class="btn btn-secondary" onclick="openModal('${p.id}')">📄 Подробнее</button>
+        `;
+        container.appendChild(card);
+    });
+}
+
+// ============================================================
+// 3. ПОКУПКА
+// ============================================================
+function buy(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+
+    if (!window.Telegram || !window.Telegram.WebApp) {
+        showToast('❌ Откройте магазин в Telegram');
+        return;
+    }
+
+    const tg = window.Telegram.WebApp;
+    tg.sendData(JSON.stringify({
+        action: 'buy',
+        product_id: product.id,
+        title: product.title,
+        price: product.priceStars
+    }));
+
+    showToast(`⭐ Создаём счёт на ${product.priceStars} Stars...`);
+}
+
+// ============================================================
+// 4. МОДАЛЬНОЕ ОКНО
+// ============================================================
+function openModal(productId) {
+    const p = products.find(x => x.id === productId);
+    if (!p) return;
+    document.getElementById('modalTitle').textContent = `${p.icon} ${p.title}`;
+    document.getElementById('modalBody').innerHTML = p.description;
+    document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+// ============================================================
+// 5. УВЕДОМЛЕНИЯ
+// ============================================================
+function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+// ============================================================
+// 6. TELEGRAM INTEGRATION
+// ============================================================
+if (window.Telegram && window.Telegram.WebApp) {
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+    tg.ready();
+
+    document.getElementById('tgBadge').textContent = '✅ Активен';
+    document.getElementById('tgBadge').style.background = '#44ff88';
+    document.getElementById('tgBadge').style.color = '#0a0a0f';
+
+    tg.onEvent('invoiceClosed', function(data) {
+        if (data.status === 'paid') {
+            showToast('🎉 Оплата прошла! Ключ отправлен.');
+        } else {
+            showToast('❌ Оплата отменена');
+        }
+    });
+}
+
+// ============================================================
+// 7. ЗАПУСК
+// ============================================================
+renderCatalog();
+console.log('🎮 GTA 6 Shop загружен');
+</script>
+</body>
+</html>
